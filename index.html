@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>WebUTAU — Prototype</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header id="toolbar">
+    <div class="left">
+      <h1>WebUTAU</h1>
+    </div>
+    <div class="center">
+      <label class="file-input">Import voicebank
+        <input id="vb-import" type="file" multiple />
+      </label>
+      <label>
+        Encoding:
+        <select id="vb-encoding">
+          <option value="shift_jis">Shift-JIS</option>
+          <option value="utf-8" selected>UTF-8</option>
+        </select>
+      </label>
+    </div>
+    <div class="right">
+      <button id="play-btn">▶ Play</button>
+      <button id="stop-btn">■ Stop</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <aside id="sidebar">
+      <div id="piano-keys"></div>
+    </aside>
+
+    <section id="editor">
+      <canvas id="piano-roll"></canvas>
+      <div id="ruler"></div>
+    </section>
+
+    <aside id="inspector">
+      <h3>Inspector</h3>
+      <div id="note-info">
+        <div id="no-selection">No note selected</div>
+        <div id="selected-panel" class="hidden">
+          <label for="note-lyric">Lyric:</label>
+          <input id="note-lyric" type="text" />
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <div>Start: <span id="note-start">0</span></div>
+            <div>Dur: <span id="note-dur">0</span></div>
+            <div>MIDI: <span id="note-midi">0</span></div>
+          </div>
+
+          <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+            <button id="delete-note">Delete</button>
+            <button id="pitch-toggle">Pitch Edit (P)</button>
+            <div id="pitch-mode" style="font-size:12px;color:var(--muted);">Mode: Off</div>
+          </div>
+
+          <div style="margin-top:8px">
+            <strong>Voicebank</strong>
+            <div id="voicebank-status">None</div>
+            <div style="margin-top:6px">Sample: <span id="note-sample">None</span> <button id="play-sample" style="margin-left:8px">▶</button></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="transport">
+    <div id="time">00:00</div>
+    <div id="status">Ready</div>
+  </footer>
+
+  <script src="src/app.js"></script>
+</body>
+</html>
